@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 Días de Amor (y Memes) de Mamá</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías expresivas y modernas: Fraunces (editorial/itálica con onda) y Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            crema: {
+              50: '#FFFDFB',
+              100: '#FFF6F0',
+              200: '#FCE8DF',
+            },
+            rosa: {
+              50: '#FFF1F5',
+              100: '#FFE0E9',
+              200: '#FFC2D4',
+              400: '#FB6F92',
+              500: '#E63968',
+              600: '#C9184A',
+            },
+            cereza: {
+              700: '#9E143B',
+              800: '#7A0E2D',
+            },
+            lavanda: {
+              100: '#F3EEFF',
+              200: '#E3D7FF',
+              500: '#7C4DFF',
+              700: '#5329C6',
+            },
+            dorado: {
+              300: '#FDE68A',
+              400: '#F59E0B',
+              500: '#D97706',
+            },
+            tinta: {
+              800: '#3B2330',
+              900: '#24111B',
+            },
+          },
+          boxShadow: {
+            sticker: '0 8px 24px -6px rgba(201, 24, 74, 0.14), 0 2px 6px rgba(36, 17, 27, 0.05)',
+            card: '0 4px 14px -3px rgba(36, 17, 27, 0.08)',
+            modal: '0 25px 60px -15px rgba(36, 17, 27, 0.42)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #FFFDFB;
+      color: #24111B;
+      overflow-x: hidden;
+    }
+
+    /* Fondo estilo scrapbook suave con cuadriculado muy sutil */
+    .bg-scrapbook {
+      background-color: #FFFDFB;
+      background-image:
+        radial-gradient(rgba(251, 111, 146, 0.14) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(124, 77, 255, 0.09) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Cinta adhesiva decorativa tipo scrapbook */
+    .washi-tape {
+      background: linear-gradient(135deg, rgba(255, 194, 212, 0.78), rgba(227, 215, 255, 0.78));
+      box-shadow: 0 2px 6px rgba(36, 17, 27, 0.08);
+      backdrop-filter: blur(2px);
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-2.5deg) translateX(-3px); }
+      40% { transform: rotate(2.5deg) translateX(3px); }
+      60% { transform: rotate(-1.5deg); }
+      80% { transform: rotate(1.5deg); }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tx, 0px), var(--ty, 260px), 0) rotate(var(--rot, 360deg)) scale(0.6);
+      }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-wiggle {
+      animation: wiggle 0.42s ease-in-out;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      user-select: none;
+      animation: confettiFall 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .day-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-3px) rotate(-0.4deg);
+    }
+
+    .day-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Scrollbar estética */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF1F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFC2D4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FB6F92;
+    }
+  </style>
+</head>
+<body class="bg-scrapbook min-h-screen flex flex-col selection:bg-rosa-200 selection:text-tinta-900">
+
+  <!-- Contenedor para partículas de confeti/corazones -->
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <!-- Barra superior compacta y mobile-first -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-crema-50/90 border-b border-rosa-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-gradient-to-br from-rosa-500 to-lavanda-500 text-white shadow-sm text-base select-none" aria-hidden="true">
+          😭❤️
+        </span>
+        <div>
+          <p class="text-[11px] uppercase tracking-widest font-bold text-rosa-600">Edición Especial · 24 Días</p>
+          <p id="headerSubtitleName" class="font-display text-sm sm:text-base font-bold text-tinta-900 leading-tight">
+            De Mamá para su reina de 22 años
+          </p>
+        </div>
+      </div>
+
+      <!-- Toggle de Modo Ansiosa -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btnToggleAnxiousMode"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-white hover:bg-rosa-50 text-tinta-900 border-rosa-200 shadow-2xs"
+          title="Alternar entre abrir día por día o abrir cualquier día si no aguantás la ansiedad"
+        >
+          <span id="modeEmoji" class="text-sm leading-none">🗓️</span>
+          <span id="modeBtnLabel">Modo Día por Día</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-11">
+
+    <!-- Tarjeta hero estilo scrapbook / polaroid -->
+    <section class="relative rounded-3xl bg-gradient-to-br from-white via-rosa-50/85 to-lavanda-100/75 border-2 border-rosa-200/80 shadow-sticker p-6 sm:p-10 mb-8 sm:mb-10">
+      <!-- Cinta adhesiva decorativa arriba -->
+      <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 sm:w-36 h-6 rounded-sm -rotate-1 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosa-500 text-white text-xs font-bold tracking-wide shadow-2xs">
+            <span>POV:</span>
+            <span>Tu mamá hizo una página web</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-lavanda-100 text-lavanda-700 border border-lavanda-200 text-xs font-bold">
+            ✨ MY SHEILAAA edition
+          </span>
+        </div>
+
+        <h1 id="heroTitle" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-tinta-900 tracking-tight leading-[1.13] mb-3">
+          24 Días de Amor (y Memes) de Mamá
+        </h1>
+
+        <p id="heroSubtitle" class="font-display italic text-lg sm:text-xl text-rosa-600 font-medium mb-4">
+          Para mi hija favorita de 22 años — por favor no le muestres esto a tus hermanos 🤫
+        </p>
+
+        <p id="heroDedication" class="text-tinta-800 text-sm sm:text-base lg:text-[17px] leading-relaxed mb-6">
+          Sí, ya sé: a veces parezco un sargento, te reto por todo y jurás que quiero más a tus hermanos que a vos (spoiler: <strong>delulu is the solulu</strong> si pensás eso). La verdad es que me volvés loca pero sos mi vida entera. Armé estos 24 casilleros con memes, verdades sin filtro, vales para salidas juntas y todo lo que me da vergüenza decirte sin ponerme a llorar.
+        </p>
+
+        <!-- Barra de progreso + etiqueta de estado -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-rosa-200/80">
+          <p id="heroSignOff" class="text-xs sm:text-sm font-semibold text-tinta-800/80">
+            Con amor (y cero paciencia a veces), <span class="text-rosa-600 font-bold">Mamá (Micaela)</span> 💕
+          </p>
+
+          <div class="flex items-center gap-3 bg-white/95 border border-rosa-200 px-4 py-2 rounded-2xl shadow-2xs self-start sm:self-auto">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider font-extrabold text-tinta-800/60">Sorpresas abiertas</p>
+              <p id="progressText" class="text-sm font-extrabold text-tinta-900">0 / 24</p>
+            </div>
+            <div class="w-24 sm:w-28 h-2.5 bg-rosa-100 rounded-full overflow-hidden">
+              <div
+                id="progressBar"
+                class="h-full bg-gradient-to-r from-rosa-500 via-lavanda-500 to-dorado-400 rounded-full transition-all duration-500"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner explicativo del modo activo -->
+    <div class="mb-6 rounded-2xl px-4 py-3 bg-white/90 border border-rosa-200/80 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-tinta-800">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span id="bannerEmoji" class="text-base mt-0.5 sm:mt-0">🔒</span>
+        <p id="bannerText">
+          <strong>Modo Día por Día:</strong> Hoy es 1 de diciembre, así que ya podés abrir el día 1. Si no aguantás la intriga, activá el <em>Modo Ansiosa</em> arriba.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-semibold text-tinta-800/75 shrink-0">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rosa-500 inline-block"></span> Disponible
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-lavanda-500 inline-block"></span> Leído
+        </span>
+      </div>
+    </div>
+
+    <!-- Grilla de 24 días (1 al 24 de diciembre) -->
+    <section aria-label="Calendario de 24 días de Adviento">
+      <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- Pie de página con controles discretos para Micaela -->
+    <footer class="mt-12 pt-6 border-t border-rosa-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-tinta-800/75">
+      <p>Hecho con amor por Mamá · Se guarda solito en tu celu.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button
+          id="btnResetProgress"
+          type="button"
+          class="text-tinta-800/70 hover:text-rosa-600 underline underline-offset-4 font-medium cursor-pointer"
+        >
+          Reiniciar días abiertos
+        </button>
+        <button
+          id="btnOpenEditor"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rosa-100/80 hover:bg-rosa-200/80 text-tinta-900 font-semibold transition cursor-pointer"
+        >
+          <span>✏️ Personalizar textos</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       MODAL DE SORPRESA DEL DÍA
+       ===================================================================== -->
+  <div
+    id="dayModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-tinta-900/65 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div
+      id="dayModalCard"
+      class="animate-pop-in relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-crema-50 border-2 border-rosa-200 shadow-modal p-6 sm:p-8"
+    >
+      <!-- Botón cerrar -->
+      <button
+        id="btnCloseDayModal"
+        type="button"
+        aria-label="Cerrar tarjeta"
+        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-rosa-100 hover:bg-rosa-200 text-tinta-900 flex items-center justify-center transition cursor-pointer font-bold"
+      >
+        ✕
+      </button>
+
+      <!-- Badges superiores -->
+      <div class="flex flex-wrap items-center gap-2 mb-3 pr-10">
+        <span id="modalDayBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rosa-500 text-white">
+          1 de diciembre
+        </span>
+        <span id="modalTagBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-lavanda-100 text-lavanda-700 border border-lavanda-200">
+          Momento MY SHEILAAA 😭
+        </span>
+      </div>
+
+      <!-- Título -->
+      <h2 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-tinta-900 leading-snug mb-4">
+        Título del día
+      </h2>
+
+      <!-- Mensaje de mamá -->
+      <div
+        id="modalBody"
+        class="rounded-2xl bg-white border border-rosa-200/90 p-5 sm:p-6 text-tinta-900 text-[15px] sm:text-base leading-relaxed whitespace-pre-line shadow-2xs mb-5"
+      >
+        Contenido
+      </div>
+
+      <!-- Bloque opcional de Cupón / Vale canjeable -->
+      <div
+        id="modalCouponBox"
+        class="hidden rounded-2xl bg-gradient-to-r from-rosa-100 via-lavanda-100 to-dorado-300/45 border-2 border-dashed border-rosa-400 p-4 sm:p-5 mb-5"
+      >
+        <div class="flex items-start gap-3">
+          <span class="text-2xl select-none" aria-hidden="true">🎟️</span>
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rosa-600 mb-0.5">
+              Cupón oficial válido · Sacale captura para canjear
+            </p>
+            <p id="modalCouponText" class="font-bold text-tinta-900 text-sm sm:text-base leading-snug">
+              Vale por...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie del modal -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t border-rosa-200/80">
+        <p class="font-display italic text-sm text-tinta-800/80">
+          Te amo hasta el infinito, Mamá ❤️
+        </p>
+
+        <div class="flex items-center justify-end gap-2">
+          <button
+            id="btnPrevDay"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rosa-100 hover:bg-rosa-200 text-tinta-900 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+          >
+            ← Anterior
+          </button>
+          <button
+            id="btnNextDay"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-tinta-900 hover:bg-tinta-800 text-white transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+          >
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE PERSONALIZACIÓN (PARA MICAELA)
+       ===================================================================== -->
+  <div
+    id="editorModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-tinta-900/70 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editorTitle"
+  >
+    <div class="animate-pop-in w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl bg-crema-50 border-2 border-rosa-200 shadow-modal overflow-hidden">
+
+      <!-- Header editor -->
+      <div class="px-5 sm:px-7 py-4 bg-white border-b border-rosa-200 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wider font-extrabold text-rosa-600">Modo Edición</p>
+          <h2 id="editorTitle" class="font-display text-xl sm:text-2xl font-bold text-tinta-900">
+            Personalizar calendario para tu hija
+          </h2>
+        </div>
+        <button
+          id="btnCloseEditorModal"
+          type="button"
+          aria-label="Cerrar editor"
+          class="w-10 h-10 rounded-full bg-rosa-100 hover:bg-rosa-200 text-tinta-900 flex items-center justify-center transition cursor-pointer font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Contenido editor -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+
+        <!-- Datos generales (nombre de tu hija y dedicatoria) -->
+        <form id="metaForm" class="bg-white rounded-2xl border border-rosa-200 p-4 sm:p-5 space-y-4">
+          <h3 class="font-display text-base sm:text-lg font-bold text-tinta-900">
+            1. Nombre y dedicatoria principal
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputDaughterName" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+                Nombre o apodo de tu hija (opcional)
+              </label>
+              <input
+                id="inputDaughterName"
+                type="text"
+                maxlength="50"
+                placeholder="Ej: Sofi, Cami, Valen..."
+                class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400"
+              />
+            </div>
+            <div>
+              <label for="inputMomSignature" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+                Tu firma
+              </label>
+              <input
+                id="inputMomSignature"
+                type="text"
+                maxlength="50"
+                placeholder="Ej: Mamá (Micaela)"
+                class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="inputDedication" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+              Texto de bienvenida
+            </label>
+            <textarea
+              id="inputDedication"
+              rows="3"
+              class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-rosa-400"
+            ></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-tinta-900 hover:bg-tinta-800 text-white transition cursor-pointer"
+            >
+              Guardar encabezado
+            </button>
+          </div>
+        </form>
+
+        <!-- Edición de cada uno de los 24 días -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-4 bg-white rounded-2xl border border-rosa-200 p-4">
+            <label for="editorDaySelect" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-2">
+              2. Elegí un día para editar
+            </label>
+            <select
+              id="editorDaySelect"
+              class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm font-bold text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400 mb-3"
+            ></select>
+
+            <div id="editorQuickDays" class="grid grid-cols-6 gap-1.5"></div>
+
+            <div class="mt-4 pt-3 border-t border-rosa-200/80 flex flex-col gap-1.5">
+              <button
+                id="btnRestoreOneDay"
+                type="button"
+                class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-tinta-800 hover:bg-rosa-50 transition cursor-pointer"
+              >
+                ↺ Restaurar este día al original
+              </button>
+              <button
+                id="btnRestoreAll"
+                type="button"
+                class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-rosa-600 hover:bg-rosa-50 transition cursor-pointer"
+              >
+                ↺ Restaurar todo al original
+              </button>
+            </div>
+          </div>
+
+          <form id="dayEditorForm" class="lg:col-span-8 bg-white rounded-2xl border border-rosa-200 p-4 sm:p-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="editTagInput" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+                  Etiqueta / Categoría
+                </label>
+                <input
+                  id="editTagInput"
+                  type="text"
+                  maxlength="45"
+                  required
+                  class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400"
+                />
+              </div>
+
+              <div>
+                <label for="editTitleInput" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+                  Título gracioso / meme
+                </label>
+                <input
+                  id="editTitleInput"
+                  type="text"
+                  maxlength="95"
+                  required
+                  class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="editContentInput" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+                Mensaje de mamá
+              </label>
+              <textarea
+                id="editContentInput"
+                rows="5"
+                required
+                class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-rosa-400"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="editCouponInput" class="block text-xs font-bold uppercase tracking-wider text-tinta-800/75 mb-1">
+                Cupón / Vale canjeable (opcional — dejalo vacío si ese día no lleva cupón)
+              </label>
+              <input
+                id="editCouponInput"
+                type="text"
+                maxlength="140"
+                placeholder="Ej: Vale por una merienda juntas donde invito yo y cero sermones"
+                class="w-full rounded-xl border border-rosa-200 bg-crema-50 px-3.5 py-2.5 text-sm text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span id="daySavedFeedback" class="text-xs font-bold text-lavanda-700 opacity-0 transition-opacity">
+                ✓ ¡Guardado!
+              </span>
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rosa-500 hover:bg-rosa-600 text-white shadow-2xs transition cursor-pointer"
+              >
+                Guardar este día
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Exportar / Importar JSON -->
+        <div class="bg-rosa-50/90 rounded-2xl border border-rosa-200 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base font-bold text-tinta-900">
+                3. Copiar o descargar respaldo (JSON)
+              </h3>
+              <p class="text-xs text-tinta-800/80">
+                Guardá tus cambios o pegá un respaldo para restaurar tu versión.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                id="btnCopyJson"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-rosa-100 text-tinta-900 border border-rosa-200 transition cursor-pointer"
+              >
+                Copiar JSON
+              </button>
+              <button
+                id="btnDownloadJson"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-tinta-900 hover:bg-tinta-800 text-white transition cursor-pointer"
+              >
+                Descargar .json
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="jsonArea"
+            rows="4"
+            aria-label="Respaldo JSON del calendario"
+            class="w-full rounded-xl border border-rosa-200 bg-white p-3 text-xs font-mono text-tinta-900 focus:outline-none focus:ring-2 focus:ring-rosa-400"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="jsonFeedback" class="text-xs font-semibold text-tinta-800/80"></span>
+            <button
+              id="btnImportJson"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-lavanda-700 hover:bg-lavanda-500 text-white transition cursor-pointer"
+            >
+              Aplicar JSON pegado
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast flotante (reemplaza alert y confirm) -->
+  <div
+    id="toastBox"
+    class="fixed bottom-5 right-5 z-[70] hidden max-w-sm rounded-2xl bg-tinta-900 text-white px-4 py-3 shadow-modal text-xs sm:text-sm font-semibold border border-rosa-400/40"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="flex items-center justify-between gap-3">
+      <span id="toastMessage"></span>
+      <button
+        id="btnToastConfirm"
+        type="button"
+        class="hidden px-2.5 py-1 rounded-lg bg-rosa-500 text-white font-bold text-xs cursor-pointer shrink-0"
+      >
+        Confirmar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 24 Días de Amor (y Memes) de Mamá — Calendario de Adviento para hija de 22 años
+     * Clave de localStorage exclusiva: adviento_hija_2026
+     */
+
+    const STORAGE_KEY = 'adviento_hija_2026';
+
+    const DEFAULT_META = {
+      daughterName: '',
+      momSignature: 'Mamá (Micaela)',
+      dedication:
+        'Sí, ya sé: a veces parezco un sargento, te reto por todo y jurás que quiero más a tus hermanos que a vos (spoiler: delulu is the solulu si pensás eso). La verdad es que me volvés loca pero sos mi vida entera. Armé estos 24 casilleros con memes, verdades sin filtro, vales para salidas juntas y todo lo que me da vergüenza decirte sin ponerme a llorar.',
+    };
+
+    const DEFAULT_DAYS = [
+      {
+        day: 1,
+        tag: 'Momento MY SHEILAAA 😭',
+        title: 'Yo viendo tus fotos de chiquita: MY SHEILAAA 😭❤️',
+        content:
+          'No sé bien de dónde sacaste eso de decirle "MY SHEILAAA" llorando a cualquier cosa tierna, pero entendí el concepto perfecto: sos vos cuando eras chiquita con tus cachetes y sos vos ahora a los 22 haciéndote la adulta independiente.\n\nArranca diciembre y quería que lo primero que leas hoy sea esto: te amo con locura, aunque a veces tenga cara de pocos amigos.',
+        coupon: '',
+      },
+      {
+        day: 2,
+        tag: 'Verdad incómoda',
+        title: 'POV: Tu mamá admite que sos su favorita',
+        content:
+          'Regla número uno de este calendario: lo que pasa en esta web queda entre vos y yo. Si tus hermanos preguntan, lo negamos hasta el final.\n\nA veces te exijo más o te contesto rápido porque me olvido de que ya creciste y sigo queriendo protegerte de todo. Pero sos mi debilidad, reina. No tengo pruebas pero tampoco dudas.',
+        coupon: '',
+      },
+      {
+        day: 3,
+        tag: 'Vale / Cupón de Mamá',
+        title: 'Merienda juntas con cero sermones',
+        content:
+          'Hoy toca mimarte sin que parezca que te estoy dando una charla TED sobre la vida. Elegí el lugar, pedite lo más rico de la carta y charlamos de lo que vos quieras: chismes, facu, laburo o nada.',
+        coupon: 'Vale por un café/merienda juntas donde yo invito y hay CERO sermones.',
+      },
+      {
+        day: 4,
+        tag: 'Confesión de Madre',
+        title: 'Cuando te digo "¿llevás abrigo?" en realidad dice "te amo"',
+        content:
+          'Las madres tenemos un idioma encriptado medio fallado: cuando te pregunto si comiste, si avisaste cuando llegaste o por qué dejaste todo tirado, mi cerebro en realidad está diciendo "sos lo más importante de mi mundo y me muero si te pasa algo". Perdón por la traducción tan brusca.',
+        coupon: '',
+      },
+      {
+        day: 5,
+        tag: 'Meme Interno',
+        title: 'Vos jurando que quiero más a tus hermanos: 🤡',
+        content:
+          'A ver si nos entendemos: con tus hermanos capaz me sale otro chip, pero vos sos mi hija mujer, mi espejo y la que más me saca canas verdes porque nos parecemos demasiado. Que choque con vos no significa que te quiera menos; significa que sos igual de intensa que yo. Esto es cine 🚬.',
+        coupon: '',
+      },
+      {
+        day: 6,
+        tag: 'Plan juntas',
+        title: 'Noche de pelis, pijama y comida rica',
+        content:
+          'Propongo plan de chicas en casa: vos elegís la película o serie (prometo no dormirme a los diez minutos ni preguntar "¿y ese quién es?" cada dos segundos) y pedimos algo rico.',
+        coupon: 'Vale por una noche de peli + delivery elegido 100% por vos.',
+      },
+      {
+        day: 7,
+        tag: 'Momento MY SHEILAAA 😭',
+        title: 'Green flag absoluta de hija',
+        content:
+          'Capaz no te lo digo todos los días, pero veo cómo sos con la gente que querés, tu sensibilidad, tu humor y cómo le ponés garra a tus cosas a los 22. Sos una green flag andante y me infla el pecho de orgullo ser tu mamá.',
+        coupon: '',
+      },
+      {
+        day: 8,
+        tag: 'Verdad incómoda',
+        title: 'Modo sargento: desactivado por hoy',
+        content:
+          'Admito públicamente que a veces entro a tu pieza o te hablo con tono de directora de escuela. Hoy te regalo inmunidad diplomática total: me podés pedir un favor y tengo prohibido hacer cara rara.',
+        coupon: 'Vale por pedir un favor a mamá sin cara rara ni preguntas incómodas.',
+      },
+      {
+        day: 9,
+        tag: 'Confesión de Madre',
+        title: 'Me río sola con tus audios y tus memes',
+        content:
+          'Aunque a veces ponga cara seria cuando me mostrás un TikTok que no entiendo a la primera, por dentro me encanta que me hagas parte de tu mundo. Nunca dejes de mandarme tus cosas.',
+        coupon: '',
+      },
+      {
+        day: 10,
+        tag: 'Meme Interno',
+        title: 'Main character energy (a pesar de tus dramas)',
+        content:
+          'A los 22 todo parece urgente, enorme o el fin del mundo. Tranqui, protagonista: estás aprendiendo, te podés equivocar mil veces y yo voy a estar siempre en primera fila aplaudiéndote (y alcanzándote pañuelos si hace falta).',
+        coupon: '',
+      },
+      {
+        day: 11,
+        tag: 'Vale / Cupón de Mamá',
+        title: 'Escucha activa sin consejos no pedidos',
+        content:
+          '¿Tenés ganas de hacer catarsis de algún drama sin que te diga "yo te dije" o "lo que tenés que hacer es..."? Activá este cupón y solo te escucho, te abrazo y te doy la razón en todo.',
+        coupon: 'Vale por 1 hora de catarsis libre con abrazo incluido y cero consejos no pedidos.',
+      },
+      {
+        day: 12,
+        tag: 'Momento MY SHEILAAA 😭',
+        title: 'Mitad de camino y yo sigo llorando de amor',
+        content:
+          'Ya vamos por la mitad de diciembre y si todavía te queda alguna duda de cuánto te quiero, volvé a leer desde el día 1. Sos mi MY SHEILAAA oficial desde el día que naciste.',
+        coupon: '',
+      },
+      {
+        day: 13,
+        tag: 'Confesión de Madre',
+        title: 'De una, sin anestesia: me hacés falta cuando no estás',
+        content:
+          'Cuando salís o estás en la tuya me hago la superada, pero la casa sin tu risa, tu música o tus vueltas es mucho más aburrida. Qué suerte tengo de tenerte.',
+        coupon: '',
+      },
+      {
+        day: 14,
+        tag: 'Plan juntas',
+        title: 'Vuelta de compras o paseo de chicas',
+        content:
+          'Salimos a dar una vuelta juntas, miramos vidrieras, nos reímos de la gente y te invito algún mimo lindo para vos.',
+        coupon: 'Vale por una salida de compras o paseo juntas con mimo incluido.',
+      },
+      {
+        day: 15,
+        tag: 'Verdad incómoda',
+        title: 'Nadie viene con manual para ser mamá de una de 22',
+        content:
+          'Vos estás estrenando tus 22 años y yo estoy aprendiendo a ser mamá de una mujer grande. Si a veces le pifio en las formas, perdoname: mi amor por vos nunca estuvo en duda ni un segundo.',
+        coupon: '',
+      },
+      {
+        day: 16,
+        tag: 'Meme Interno',
+        title: 'Nivel de paciencia de mamá: cargando... 12%',
+        content:
+          'Cuando me veas con cara de pocos amigos, acordate de que probablemente sea cansancio del día y no culpa tuya. Respiramos hondo las dos y seguimos.',
+        coupon: '',
+      },
+      {
+        day: 17,
+        tag: 'Vale / Cupón de Mamá',
+        title: 'Tu comida favorita hecha con amor',
+        content:
+          'Elegí ese plato que te encanta y te lo preparo especialmente para vos. Sin excusas.',
+        coupon: 'Vale por tu comida o postre favorito preparado por mamá.',
+      },
+      {
+        day: 18,
+        tag: 'Momento MY SHEILAAA 😭',
+        title: 'Tu risa me arregla cualquier día malo',
+        content:
+          'Cuando te tentás de risa y no podés parar, a mí se me acomoda el alma entera. Sos luz pura, hija.',
+        coupon: '',
+      },
+      {
+        day: 19,
+        tag: 'Confesión de Madre',
+        title: 'Admiro tu valentía aunque me dé vértigo',
+        content:
+          'Te veo animarte a cosas, crecer, tomar tus propias decisiones y me emociona ver en la mujer increíble que te estás convirtiendo.',
+        coupon: '',
+      },
+      {
+        day: 20,
+        tag: 'Meme Interno',
+        title: 'Plot twist: al final mamá sí era tierna',
+        content:
+          'No te acostumbres tanto que después pierdo autoridad, pero sí: soy una blanda total cuando se trata de vos.',
+        coupon: '',
+      },
+      {
+        day: 21,
+        tag: 'Plan juntas',
+        title: 'Desayuno en la cama o brunch de reinas',
+        content:
+          'Porque te lo merecés y porque hoy me levanté en modo mamá de película.',
+        coupon: 'Vale por un desayuno/brunch servido como una reina.',
+      },
+      {
+        day: 22,
+        tag: 'Momento MY SHEILAAA 😭',
+        title: '22 días para mis 22 años favoritos',
+        content:
+          'Hace 22 años llegaste para darme vuelta el mundo. Si volviera a nacer, te volvería a elegir a vos mil veces con tus locuras, tus dramas y tu corazón enorme.',
+        coupon: '',
+      },
+      {
+        day: 23,
+        tag: 'Confesión de Madre',
+        title: 'La previa de Navidad con vos',
+        content:
+          'Mañana es Nochebuena y mi mejor regalo ya está en casa hace 22 años. Gracias por ser mi compañera.',
+        coupon: '',
+      },
+      {
+        day: 24,
+        tag: 'Final de Temporada 🎄❤️',
+        title: 'Feliz Navidad, mi MY SHEILAAA eterna',
+        content:
+          'Llegamos al 24. Si este calendario sirvió aunque sea un poquito para que nunca más dudes de que te amo con toda mi alma —igual o más que a nadie en este planeta—, ya valió la pena cada palabra.\n\nGracias por existir, por ser mi hija y por bancarme cuando soy un ogro. ¡Feliz Navidad, amor de mi vida! Vení a darme un abrazo ahora mismo. — Mamá ❤️✨',
+        coupon: 'Vale infinito por todos los abrazos, charlas y mates que necesites toda la vida.',
+      },
+    ];
+
+    // Estado en memoria
+    let state = {
+      meta: { ...DEFAULT_META },
+      days: [],
+      openedDays: [],
+      anxiousMode: false,
+      currentModalDay: null,
+      pendingConfirm: null,
+    };
+
+    const dom = {
+      headerSubtitleName: document.getElementById('headerSubtitleName'),
+      heroTitle: document.getElementById('heroTitle'),
+      heroSubtitle: document.getElementById('heroSubtitle'),
+      heroDedication: document.getElementById('heroDedication'),
+      heroSignOff: document.getElementById('heroSignOff'),
+      progressText: document.getElementById('progressText'),
+      progressBar: document.getElementById('progressBar'),
+      btnToggleAnxiousMode: document.getElementById('btnToggleAnxiousMode'),
+      modeEmoji: document.getElementById('modeEmoji'),
+      modeBtnLabel: document.getElementById('modeBtnLabel'),
+      bannerEmoji: document.getElementById('bannerEmoji'),
+      bannerText: document.getElementById('bannerText'),
+      calendarGrid: document.getElementById('calendarGrid'),
+      btnResetProgress: document.getElementById('btnResetProgress'),
+      confettiLayer: document.getElementById('confettiLayer'),
+
+      // Modal día
+      dayModal: document.getElementById('dayModal'),
+      dayModalCard: document.getElementById('dayModalCard'),
+      btnCloseDayModal: document.getElementById('btnCloseDayModal'),
+      modalDayBadge: document.getElementById('modalDayBadge'),
+      modalTagBadge: document.getElementById('modalTagBadge'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalBody: document.getElementById('modalBody'),
+      modalCouponBox: document.getElementById('modalCouponBox'),
+      modalCouponText: document.getElementById('modalCouponText'),
+      btnPrevDay: document.getElementById('btnPrevDay'),
+      btnNextDay: document.getElementById('btnNextDay'),
+
+      // Modal editor
+      btnOpenEditor: document.getElementById('btnOpenEditor'),
+      editorModal: document.getElementById('editorModal'),
+      btnCloseEditorModal: document.getElementById('btnCloseEditorModal'),
+      metaForm: document.getElementById('metaForm'),
+      inputDaughterName: document.getElementById('inputDaughterName'),
+      inputMomSignature: document.getElementById('inputMomSignature'),
+      inputDedication: document.getElementById('inputDedication'),
+      editorDaySelect: document.getElementById('editorDaySelect'),
+      editorQuickDays: document.getElementById('editorQuickDays'),
+      dayEditorForm: document.getElementById('dayEditorForm'),
+      editTagInput: document.getElementById('editTagInput'),
+      editTitleInput: document.getElementById('editTitleInput'),
+      editContentInput: document.getElementById('editContentInput'),
+      editCouponInput: document.getElementById('editCouponInput'),
+      daySavedFeedback: document.getElementById('daySavedFeedback'),
+      btnRestoreOneDay: document.getElementById('btnRestoreOneDay'),
+      btnRestoreAll: document.getElementById('btnRestoreAll'),
+      jsonArea: document.getElementById('jsonArea'),
+      btnCopyJson: document.getElementById('btnCopyJson'),
+      btnDownloadJson: document.getElementById('btnDownloadJson'),
+      btnImportJson: document.getElementById('btnImportJson'),
+      jsonFeedback: document.getElementById('jsonFeedback'),
+
+      // Toast
+      toastBox: document.getElementById('toastBox'),
+      toastMessage: document.getElementById('toastMessage'),
+      btnToastConfirm: document.getElementById('btnToastConfirm'),
+    };
+
+    /**
+     * Notificación flotante segura (sin alert/confirm).
+     */
+    function showToast(message, onConfirm = null) {
+      dom.toastMessage.textContent = message;
+      state.pendingConfirm = onConfirm;
+
+      if (typeof onConfirm === 'function') {
+        dom.btnToastConfirm.classList.remove('hidden');
+      } else {
+        dom.btnToastConfirm.classList.add('hidden');
+      }
+
+      dom.toastBox.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        if (!state.pendingConfirm) {
+          dom.toastBox.classList.add('hidden');
+        }
+      }, 3600);
+    }
+
+    function hideToast() {
+      state.pendingConfirm = null;
+      dom.btnToastConfirm.classList.add('hidden');
+      dom.toastBox.classList.add('hidden');
+    }
+
+    /**
+     * Lanza confeti festivo suave de corazones y estrellitas al abrir una sorpresa.
+     */
+    function burstConfetti() {
+      const emojis = ['❤️', '😭', '✨', '💕', '🎟️', '🌸', '💖'];
+      const count = 24;
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'confetti-piece text-lg sm:text-xl';
+        span.textContent = emojis[i % emojis.length];
+
+        const startX = Math.random() * 90 + 5; // 5vw a 95vw
+        const startY = Math.random() * 25 + 10; // arriba
+        const tx = (Math.random() - 0.5) * 180;
+        const ty = Math.random() * 260 + 180;
+        const rot = (Math.random() - 0.5) * 540;
+
+        span.style.left = `${startX}vw`;
+        span.style.top = `${startY}vh`;
+        span.style.setProperty('--tx', `${tx}px`);
+        span.style.setProperty('--ty', `${ty}px`);
+        span.style.setProperty('--rot', `${rot}deg`);
+        span.style.animationDelay = `${Math.random() * 0.18}s`;
+
+        dom.confettiLayer.appendChild(span);
+        setTimeout(() => {
+          span.remove();
+        }, 1600);
+      }
+    }
+
+    /**
+     * Normaliza un arreglo de 24 días.
+     */
+    function sanitizeDays(rawDays) {
+      if (!Array.isArray(rawDays) || rawDays.length !== 24) return null;
+      const result = [];
+      for (let i = 1; i <= 24; i++) {
+        const item = rawDays.find((d) => Number(d?.day) === i) || rawDays[i - 1];
+        const fallback = DEFAULT_DAYS[i - 1];
+        result.push({
+          day: i,
+          tag: typeof item?.tag === 'string' && item.tag.trim() ? item.tag.trim() : fallback.tag,
+          title: typeof item?.title === 'string' && item.title.trim() ? item.title.trim() : fallback.title,
+          content: typeof item?.content === 'string' && item.content.trim() ? item.content.trim() : fallback.content,
+          coupon: typeof item?.coupon === 'string' ? item.coupon.trim() : fallback.coupon,
+        });
+      }
+      return result;
+    }
+
+    /**
+     * Carga estado desde localStorage (`adviento_hija_2026`).
+     */
+    function loadState() {
+      state.meta = { ...DEFAULT_META };
+      state.days = DEFAULT_DAYS.map((d) => ({ ...d }));
+      state.openedDays = [];
+      state.anxiousMode = false;
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.meta && typeof parsed.meta === 'object') {
+            state.meta = {
+              daughterName: typeof parsed.meta.daughterName === 'string' ? parsed.meta.daughterName : DEFAULT_META.daughterName,
+              momSignature: typeof parsed.meta.momSignature === 'string' && parsed.meta.momSignature.trim()
+                ? parsed.meta.momSignature
+                : DEFAULT_META.momSignature,
+              dedication: typeof parsed.meta.dedication === 'string' && parsed.meta.dedication.trim()
+                ? parsed.meta.dedication
+                : DEFAULT_META.dedication,
+            };
+          }
+          const sanitized = sanitizeDays(parsed.days);
+          if (sanitized) state.days = sanitized;
+
+          if (Array.isArray(parsed.openedDays)) {
+            state.openedDays = parsed.openedDays
+              .map(Number)
+              .filter((n) => Number.isInteger(n) && n >= 1 && n <= 24);
+          }
+          if (typeof parsed.anxiousMode === 'boolean') {
+            state.anxiousMode = parsed.anxiousMode;
+          }
+        }
+      } catch (err) {
+        console.warn('Error al cargar localStorage:', err);
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            meta: state.meta,
+            days: state.days,
+            openedDays: state.openedDays,
+            anxiousMode: state.anxiousMode,
+          })
+        );
+      } catch (err) {
+        console.error('Error al guardar en localStorage:', err);
+      }
+    }
+
+    /**
+     * Devuelve el máximo día habilitado en diciembre según la fecha real del dispositivo.
+     */
+    function getMaxDecemberDay() {
+      const now = new Date();
+      const month = now.getMonth(); // 11 = diciembre
+      const day = now.getDate();
+
+      if (month === 11) {
+        return Math.min(24, Math.max(1, day));
+      }
+      if (month > 11) {
+        return 24;
+      }
+      return 0;
+    }
+
+    function isDayAvailable(dayNum) {
+      if (state.anxiousMode) return true;
+      return dayNum <= getMaxDecemberDay();
+    }
+
+    /**
+     * Renderiza textos de cabecera y dedicatoria personalizados.
+     */
+    function renderMeta() {
+      const name = state.meta.daughterName.trim();
+      dom.headerSubtitleName.textContent = name
+        ? `Para ${name} · De Mamá con amor`
+        : 'De Mamá para su reina de 22 años';
+
+      dom.heroSubtitle.textContent = name
+        ? `Para ${name} (mi hija favorita de 22 años) — por favor no le muestres esto a tus hermanos 🤫`
+        : 'Para mi hija favorita de 22 años — por favor no le muestres esto a tus hermanos 🤫';
+
+      dom.heroDedication.textContent = state.meta.dedication;
+      dom.heroSignOff.innerHTML = `Con amor (y cero paciencia a veces), <span class="text-rosa-600 font-bold">${escapeHtml(state.meta.momSignature)}</span> 💕`;
+    }
+
+    /**
+     * Actualiza barra de progreso y estado del toggle Modo Ansiosa.
+     */
+    function renderProgressAndMode() {
+      const count = state.openedDays.length;
+      const pct = Math.round((count / 24) * 100);
+      dom.progressText.textContent = `${count} / 24`;
+      dom.progressBar.style.width = `${pct}%`;
+
+      if (state.anxiousMode) {
+        dom.modeEmoji.textContent = '👀';
+        dom.modeBtnLabel.textContent = 'Modo Ansiosa: ON';
+        dom.btnToggleAnxiousMode.className =
+          'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-rosa-500 text-white border-rosa-500 shadow-2xs';
+        dom.bannerEmoji.textContent = '✨';
+        dom.bannerText.innerHTML =
+          '<strong>Modo Ansiosa activado:</strong> Tenés pase libre para abrir cualquiera de los 24 días en el orden que quieras.';
+      } else {
+        dom.modeEmoji.textContent = '🗓️';
+        dom.modeBtnLabel.textContent = 'Modo Día por Día';
+        dom.btnToggleAnxiousMode.className =
+          'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer bg-white hover:bg-rosa-50 text-tinta-900 border-rosa-200 shadow-2xs';
+        dom.bannerEmoji.textContent = '🔒';
+
+        const maxDay = getMaxDecemberDay();
+        if (maxDay === 0) {
+          dom.bannerText.innerHTML =
+            '<strong>Modo Día por Día:</strong> Se habilita cada casillero según la fecha de diciembre. Si no aguantás la ansiedad, activá el <em>Modo Ansiosa</em> arriba.';
+        } else {
+          dom.bannerText.innerHTML =
+            `<strong>Modo Día por Día:</strong> Hoy podés abrir hasta el <strong>${maxDay} de diciembre</strong>. ¿No aguantás la intriga? Tocá <em>Modo Día por Día</em> arriba para activar el Modo Ansiosa.`;
+        }
+      }
+    }
+
+    /**
+     * Renderiza la grilla de 24 días.
+     */
+    function renderGrid() {
+      dom.calendarGrid.innerHTML = '';
+
+      state.days.forEach((item) => {
+        const dayNum = item.day;
+        const opened = state.openedDays.includes(dayNum);
+        const available = isDayAvailable(dayNum);
+        const hasCoupon = Boolean(item.coupon && item.coupon.trim());
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Día ${dayNum} de diciembre`);
+
+        let classes =
+          'day-card relative text-left rounded-2xl p-4 border-2 flex flex-col justify-between min-h-[138px] sm:min-h-[152px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rosa-500 ';
+
+        if (opened) {
+          classes += 'bg-lavanda-100/70 border-lavanda-200 shadow-card';
+        } else if (available) {
+          classes += 'bg-white border-rosa-200 shadow-card hover:border-rosa-400 hover:shadow-sticker';
+        } else {
+          classes += 'bg-crema-100/70 border-rosa-100 opacity-85 hover:opacity-100';
+        }
+
+        btn.className = classes;
+
+        // Fila superior: número + estado
+        const top = document.createElement('div');
+        top.className = 'flex items-start justify-between gap-2 w-full';
+
+        const num = document.createElement('span');
+        num.className = `font-display text-2xl sm:text-3xl font-bold leading-none ${
+          opened ? 'text-lavanda-700' : available ? 'text-rosa-600' : 'text-tinta-800/45'
+        }`;
+        num.textContent = String(dayNum).padStart(2, '0');
+
+        const badge = document.createElement('span');
+        if (opened) {
+          badge.className =
+            'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-lavanda-200/80 text-lavanda-700';
+          badge.textContent = '✓ Leído';
+        } else if (!available) {
+          badge.className =
+            'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rosa-100 text-tinta-800/65';
+          badge.textContent = '🔒 Esperá';
+        } else {
+          badge.className =
+            'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rosa-500 text-white';
+          badge.textContent = hasCoupon ? '🎟️ Abrir' : '✨ Abrir';
+        }
+
+        top.appendChild(num);
+        top.appendChild(badge);
+
+        // Fila inferior: fecha y etiqueta
+        const bottom = document.createElement('div');
+        bottom.className = 'mt-3 space-y-1.5 w-full';
+
+        const dateText = document.createElement('p');
+        dateText.className = 'text-xs font-semibold text-tinta-800/70';
+        dateText.textContent = `${dayNum} de dic`;
+
+        const tagPill = document.createElement('div');
+        tagPill.className = `inline-block max-w-full truncate px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+          opened
+            ? 'bg-white/90 text-lavanda-700 border border-lavanda-200'
+            : available
+            ? 'bg-rosa-50 text-rosa-600 border border-rosa-200'
+            : 'bg-white/70 text-tinta-800/60 border border-rosa-100'
+        }`;
+        tagPill.textContent = opened || state.anxiousMode ? item.tag : 'Sorpresa de mamá';
+
+        bottom.appendChild(dateText);
+        bottom.appendChild(tagPill);
+
+        btn.appendChild(top);
+        btn.appendChild(bottom);
+
+        btn.addEventListener('click', () => handleTileClick(dayNum, btn));
+        dom.calendarGrid.appendChild(btn);
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Clic en un día del calendario.
+     */
+    function handleTileClick(dayNum, cardEl) {
+      if (!isDayAvailable(dayNum)) {
+        cardEl.classList.remove('animate-wiggle');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('animate-wiggle');
+
+        const lockedMessages = [
+          `Todavía no, ansiosa 👀 Ese abre el ${dayNum} de diciembre.`,
+          `Paciencia, reina ✨ Falta poquito para el ${dayNum} de diciembre (o activá el Modo Ansiosa arriba).`,
+          `¡Trampa detectada! 🚨 Esperá al ${dayNum} de diciembre o tocá "Modo Día por Día" arriba.`,
+        ];
+        showToast(lockedMessages[dayNum % lockedMessages.length]);
+        return;
+      }
+
+      openDayModal(dayNum);
+    }
+
+    /**
+     * Abre el modal del día seleccionado y dispara confeti si es la primera vez que se abre.
+     */
+    function openDayModal(dayNum) {
+      const data = state.days.find((d) => d.day === dayNum);
+      if (!data) return;
+
+      state.currentModalDay = dayNum;
+      const isFirstOpen = !state.openedDays.includes(dayNum);
+
+      if (isFirstOpen) {
+        state.openedDays.push(dayNum);
+        state.openedDays.sort((a, b) => a - b);
+        persistState();
+        renderProgressAndMode();
+        renderGrid();
+        burstConfetti();
+      }
+
+      dom.modalDayBadge.textContent = `${data.day} de diciembre`;
+      dom.modalTagBadge.textContent = data.tag;
+      dom.modalTitle.textContent = data.title;
+      dom.modalBody.textContent = data.content;
+
+      if (data.coupon && data.coupon.trim()) {
+        dom.modalCouponText.textContent = data.coupon;
+        dom.modalCouponBox.classList.remove('hidden');
+      } else {
+        dom.modalCouponBox.classList.add('hidden');
+      }
+
+      const prev = dayNum > 1 ? dayNum - 1 : null;
+      const next = dayNum < 24 ? dayNum + 1 : null;
+      dom.btnPrevDay.disabled = !prev || !isDayAvailable(prev);
+      dom.btnNextDay.disabled = !next || !isDayAvailable(next);
+
+      dom.dayModalCard.classList.remove('animate-pop-in');
+      void dom.dayModalCard.offsetWidth;
+      dom.dayModalCard.classList.add('animate-pop-in');
+
+      dom.dayModal.classList.remove('hidden');
+      dom.dayModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeDayModal() {
+      dom.dayModal.classList.add('hidden');
+      dom.dayModal.classList.remove('flex');
+      state.currentModalDay = null;
+      if (dom.editorModal.classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    /**
+     * Funciones del Modo Edición
+     */
+    function populateEditorSelectors() {
+      dom.editorDaySelect.innerHTML = '';
+      dom.editorQuickDays.innerHTML = '';
+
+      for (let d = 1; d <= 24; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d);
+        opt.textContent = `Día ${d} — ${state.days[d - 1]?.title || ''}`;
+        dom.editorDaySelect.appendChild(opt);
+
+        const qBtn = document.createElement('button');
+        qBtn.type = 'button';
+        qBtn.dataset.qday = String(d);
+        qBtn.textContent = String(d);
+        qBtn.className =
+          'h-8 rounded-lg text-xs font-bold border transition cursor-pointer bg-crema-50 hover:bg-rosa-100 text-tinta-900 border-rosa-200';
+        qBtn.addEventListener('click', () => loadDayIntoEditor(d));
+        dom.editorQuickDays.appendChild(qBtn);
+      }
+    }
+
+    function loadDayIntoEditor(dayNum) {
+      const obj = state.days.find((d) => d.day === Number(dayNum)) || state.days[0];
+      dom.editorDaySelect.value = String(obj.day);
+      dom.editTagInput.value = obj.tag;
+      dom.editTitleInput.value = obj.title;
+      dom.editContentInput.value = obj.content;
+      dom.editCouponInput.value = obj.coupon || '';
+
+      dom.editorQuickDays.querySelectorAll('button[data-qday]').forEach((btn) => {
+        const isCurrent = Number(btn.dataset.qday) === obj.day;
+        btn.className = isCurrent
+          ? 'h-8 rounded-lg text-xs font-bold border transition cursor-pointer bg-rosa-500 text-white border-rosa-500'
+          : 'h-8 rounded-lg text-xs font-bold border transition cursor-pointer bg-crema-50 hover:bg-rosa-100 text-tinta-900 border-rosa-200';
+      });
+
+      refreshJsonBox();
+    }
+
+    function refreshJsonBox() {
+      dom.jsonArea.value = JSON.stringify(
+        {
+          meta: state.meta,
+          days: state.days,
+        },
+        null,
+        2
+      );
+      dom.jsonFeedback.textContent = '';
+    }
+
+    function openEditorModal() {
+      dom.inputDaughterName.value = state.meta.daughterName;
+      dom.inputMomSignature.value = state.meta.momSignature;
+      dom.inputDedication.value = state.meta.dedication;
+
+      populateEditorSelectors();
+      loadDayIntoEditor(state.currentModalDay || 1);
+
+      dom.editorModal.classList.remove('hidden');
+      dom.editorModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeEditorModal() {
+      dom.editorModal.classList.add('hidden');
+      dom.editorModal.classList.remove('flex');
+      if (dom.dayModal.classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    /**
+     * Eventos
+     */
+    function bindEvents() {
+      // Toggle Modo Ansiosa
+      dom.btnToggleAnxiousMode.addEventListener('click', () => {
+        state.anxiousMode = !state.anxiousMode;
+        persistState();
+        renderProgressAndMode();
+        renderGrid();
+        showToast(
+          state.anxiousMode
+            ? 'Modo Ansiosa activado 👀 Podés abrir cualquier casillero.'
+            : 'Volviste al Modo Día por Día 🗓️'
+        );
+      });
+
+      // Reiniciar días abiertos
+      dom.btnResetProgress.addEventListener('click', () => {
+        if (state.openedDays.length === 0) {
+          showToast('Todavía no abriste ningún día.');
+          return;
+        }
+        showToast('¿Querés volver a cerrar todos los casilleros?', () => {
+          state.openedDays = [];
+          persistState();
+          renderProgressAndMode();
+          renderGrid();
+          showToast('¡Listo! Todos los días cerrados como nuevos.');
+        });
+      });
+
+      dom.btnToastConfirm.addEventListener('click', () => {
+        const cb = state.pendingConfirm;
+        hideToast();
+        if (typeof cb === 'function') cb();
+      });
+
+      // Modal día
+      dom.btnCloseDayModal.addEventListener('click', closeDayModal);
+      dom.dayModal.addEventListener('click', (e) => {
+        if (e.target === dom.dayModal) closeDayModal();
+      });
+
+      dom.btnPrevDay.addEventListener('click', () => {
+        if (state.currentModalDay > 1 && isDayAvailable(state.currentModalDay - 1)) {
+          openDayModal(state.currentModalDay - 1);
+        }
+      });
+
+      dom.btnNextDay.addEventListener('click', () => {
+        if (state.currentModalDay < 24 && isDayAvailable(state.currentModalDay + 1)) {
+          openDayModal(state.currentModalDay + 1);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!dom.editorModal.classList.contains('hidden')) {
+            closeEditorModal();
+          } else if (!dom.dayModal.classList.contains('hidden')) {
+            closeDayModal();
+          }
+        }
+      });
+
+      // Editor
+      dom.btnOpenEditor.addEventListener('click', openEditorModal);
+      dom.btnCloseEditorModal.addEventListener('click', closeEditorModal);
+      dom.editorModal.addEventListener('click', (e) => {
+        if (e.target === dom.editorModal) closeEditorModal();
+      });
+
+      dom.metaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.meta.daughterName = dom.inputDaughterName.value.trim();
+        state.meta.momSignature = dom.inputMomSignature.value.trim() || DEFAULT_META.momSignature;
+        state.meta.dedication = dom.inputDedication.value.trim() || DEFAULT_META.dedication;
+        persistState();
+        renderMeta();
+        refreshJsonBox();
+        showToast('Encabezado guardado ✓');
+      });
+
+      dom.editorDaySelect.addEventListener('change', (e) => {
+        loadDayIntoEditor(Number(e.target.value));
+      });
+
+      dom.dayEditorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dayNum = Number(dom.editorDaySelect.value);
+        const idx = state.days.findIndex((d) => d.day === dayNum);
+        if (idx === -1) return;
+
+        state.days[idx] = {
+          day: dayNum,
+          tag: dom.editTagInput.value.trim() || 'Mensaje de Mamá',
+          title: dom.editTitleInput.value.trim(),
+          content: dom.editContentInput.value.trim(),
+          coupon: dom.editCouponInput.value.trim(),
+        };
+
+        persistState();
+        populateEditorSelectors();
+        loadDayIntoEditor(dayNum);
+        renderGrid();
+
+        if (state.currentModalDay === dayNum) {
+          openDayModal(dayNum);
+        }
+
+        dom.daySavedFeedback.classList.remove('opacity-0');
+        clearTimeout(bindEvents._savedT);
+        bindEvents._savedT = setTimeout(() => {
+          dom.daySavedFeedback.classList.add('opacity-0');
+        }, 2200);
+      });
+
+      dom.btnRestoreOneDay.addEventListener('click', () => {
+        const dayNum = Number(dom.editorDaySelect.value);
+        const orig = DEFAULT_DAYS.find((d) => d.day === dayNum);
+        if (!orig) return;
+
+        showToast(`¿Restaurar el día ${dayNum} al texto original?`, () => {
+          const idx = state.days.findIndex((d) => d.day === dayNum);
+          if (idx !== -1) {
+            state.days[idx] = { ...orig };
+            persistState();
+            populateEditorSelectors();
+            loadDayIntoEditor(dayNum);
+            renderGrid();
+            showToast(`Día ${dayNum} restaurado.`);
+          }
+        });
+      });
+
+      dom.btnRestoreAll.addEventListener('click', () => {
+        showToast('¿Restaurar todo el calendario a los textos iniciales?', () => {
+          state.meta = { ...DEFAULT_META };
+          state.days = DEFAULT_DAYS.map((d) => ({ ...d }));
+          persistState();
+          dom.inputDaughterName.value = state.meta.daughterName;
+          dom.inputMomSignature.value = state.meta.momSignature;
+          dom.inputDedication.value = state.meta.dedication;
+          populateEditorSelectors();
+          loadDayIntoEditor(Number(dom.editorDaySelect.value));
+          renderMeta();
+          renderGrid();
+          showToast('Todo volvió a la versión original.');
+        });
+      });
+
+      // Copiar JSON (compatible con iframes)
+      dom.btnCopyJson.addEventListener('click', () => {
+        refreshJsonBox();
+        dom.jsonArea.select();
+        dom.jsonArea.setSelectionRange(0, dom.jsonArea.value.length);
+
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+
+        if (ok) {
+          dom.jsonFeedback.textContent = '✓ JSON copiado al portapapeles.';
+          showToast('JSON copiado.');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(dom.jsonArea.value)
+            .then(() => {
+              dom.jsonFeedback.textContent = '✓ JSON copiado al portapapeles.';
+              showToast('JSON copiado.');
+            })
+            .catch(() => {
+              dom.jsonFeedback.textContent = 'Seleccioná el texto y copialo manualmente.';
+            });
+        } else {
+          dom.jsonFeedback.textContent = 'Seleccioná el texto y copialo manualmente.';
+        }
+      });
+
+      // Descargar JSON
+      dom.btnDownloadJson.addEventListener('click', () => {
+        try {
+          refreshJsonBox();
+          const blob = new Blob([dom.jsonArea.value], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'calendario-adviento-hija.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          dom.jsonFeedback.textContent = '✓ Archivo descargado.';
+        } catch (err) {
+          showToast('No se pudo descargar el archivo.');
+        }
+      });
+
+      // Importar JSON
+      dom.btnImportJson.addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(dom.jsonArea.value);
+          const candidateDays = Array.isArray(parsed) ? parsed : parsed?.days;
+          const sanitized = sanitizeDays(candidateDays);
+          if (!sanitized) {
+            dom.jsonFeedback.textContent = '⚠ El JSON debe incluir los 24 días válidos.';
+            return;
+          }
+          state.days = sanitized;
+          if (parsed?.meta && typeof parsed.meta === 'object') {
+            state.meta = {
+              daughterName: typeof parsed.meta.daughterName === 'string' ? parsed.meta.daughterName : state.meta.daughterName,
+              momSignature: typeof parsed.meta.momSignature === 'string' && parsed.meta.momSignature.trim()
+                ? parsed.meta.momSignature
+                : state.meta.momSignature,
+              dedication: typeof parsed.meta.dedication === 'string' && parsed.meta.dedication.trim()
+                ? parsed.meta.dedication
+                : state.meta.dedication,
+            };
+          }
+          persistState();
+          renderMeta();
+          populateEditorSelectors();
+          loadDayIntoEditor(Number(dom.editorDaySelect.value));
+          renderGrid();
+          dom.jsonFeedback.textContent = '✓ Cambios aplicados.';
+          showToast('¡Calendario actualizado desde el JSON!');
+        } catch (err) {
+          dom.jsonFeedback.textContent = '⚠ Formato JSON inválido. Revisá las comillas o llaves.';
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderMeta();
+      renderProgressAndMode();
+      renderGrid();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
